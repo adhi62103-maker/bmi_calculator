@@ -11,13 +11,13 @@ class Calculator extends StatefulWidget {
 class _CalculatorState extends State<Calculator> {
   TextEditingController heightcontroller = TextEditingController();
   TextEditingController weightcontroller = TextEditingController();
- String result="";
-  void calculate(){
+  String result = "";
+  void calculate() {
     double height = double.parse(heightcontroller.text) / 100;
     double weight = double.parse(weightcontroller.text);
-    double bmi=weight/(height*height);
+    double bmi = weight / (height * height);
     setState(() {
-      result="Your bmi is ${bmi.toStringAsFixed(2)}";
+      result = "Your bmi is ${bmi.toStringAsFixed(2)}";
     });
   }
 
@@ -111,7 +111,9 @@ class _CalculatorState extends State<Calculator> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.limeAccent,
                       ),
-                      onPressed: () {calculate();},
+                      onPressed: () {
+                        calculate();
+                      },
                       child: Text(
                         "calculate",
                         style: GoogleFonts.alegreya(
@@ -121,7 +123,7 @@ class _CalculatorState extends State<Calculator> {
                       ),
                     ),
                   ),
-                  Text(result,)
+                  Text(result),
                 ],
               ),
             ),
